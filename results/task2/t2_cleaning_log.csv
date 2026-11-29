@@ -1,0 +1,8 @@
+step,rows,note
+Raw 10-minute data,420551,
+"Sort by time, remove duplicate timestamps",420224,327 duplicate rows removed
+Wind speed -9999 (sensor error) set to 0,420224,38 values fixed
+Keep the measurement on the hour (every 6th reading),70037,
+Put on a complete hourly grid (missing hours = empty rows),70128,91 missing hours
+Interpolate gaps of at most 3 hours,70128,"2 hours filled, 89 hours left empty"
+Drop near-duplicate variables,70128,"Tpot (K), H2OC (mmol/mol), VPact (mbar)"

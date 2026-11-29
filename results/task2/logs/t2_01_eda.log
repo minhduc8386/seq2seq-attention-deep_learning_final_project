@@ -1,0 +1,169 @@
+File: /sessions/rcw-01kf9h2wprbqykyurk7rq8hw/mnt/Desktop/seq2seq-attention-project/data/raw/jena_climate_2009_2016.csv
+Shape: (420551, 15)
+Columns: ['Date Time', 'p (mbar)', 'T (degC)', 'Tpot (K)', 'Tdew (degC)', 'rh (%)', 'VPmax (mbar)', 'VPact (mbar)', 'VPdef (mbar)', 'sh (g/kg)', 'H2OC (mmol/mol)', 'rho (g/m**3)', 'wv (m/s)', 'max. wv (m/s)', 'wd (deg)']
+            Date Time  p (mbar)  T (degC)  Tpot (K)  Tdew (degC)  rh (%)  VPmax (mbar)  VPact (mbar)  VPdef (mbar)  sh (g/kg)  H2OC (mmol/mol)  rho (g/m**3)  wv (m/s)  max. wv (m/s)  wd (deg)
+0 2009-01-01 00:10:00    996.52     -8.02    265.40        -8.90    93.3          3.33          3.11          0.22       1.94             3.12       1307.75      1.03           1.75     152.3
+1 2009-01-01 00:20:00    996.57     -8.41    265.01        -9.28    93.4          3.23          3.02          0.21       1.89             3.03       1309.80      0.72           1.50     136.1
+2 2009-01-01 00:30:00    996.53     -8.51    264.91        -9.31    93.9          3.21          3.01          0.20       1.88             3.02       1310.24      0.19           0.63     171.6
+3 2009-01-01 00:40:00    996.51     -8.31    265.12        -9.07    94.2          3.26          3.07          0.19       1.92             3.08       1309.19      0.34           0.50     198.0
+4 2009-01-01 00:50:00    996.51     -8.27    265.15        -9.04    94.1          3.27          3.08          0.19       1.92             3.09       1309.00      0.32           0.63     214.3
+
+=== Data integrity check (10-minute data) ===
+Rows                                            420551
+Variables (excluding Date Time)                     14
+First timestamp                    2009-01-01 00:10:00
+Last timestamp                     2017-01-01 00:00:00
+Most common time step                  0 days 00:10:00
+Missing values                                       0
+Duplicate rows                                     327
+Duplicate timestamps                               327
+Timestamps out of order                              2
+Gaps longer than 10 minutes                          5
+Longest gap                            3 days 02:20:00
+wv (m/s) = -9999                                    18
+max. wv (m/s) = -9999                               20
+
+After sorting and removing duplicate timestamps: 420224 rows
+Gaps longer than 10 minutes: 5
+
+Longest 5 gaps:
+   gap_starts_after         gap_ends_at      gap_length
+2016-10-25 10:30:00 2016-10-28 12:50:00 3 days 02:20:00
+2014-09-24 17:00:00 2014-09-25 09:00:00 0 days 16:00:00
+2009-10-08 09:40:00 2009-10-08 10:10:00 0 days 00:30:00
+2013-05-16 08:50:00 2013-05-16 09:10:00 0 days 00:20:00
+2014-07-30 08:00:00 2014-07-30 08:20:00 0 days 00:20:00
+
+=== Descriptive statistics (raw) ===
+                    count         mean        std      min      25%      50%      75%      max
+p (mbar)         420224.0   989.214157   8.360888   913.60   984.20   989.58   994.73  1015.35
+T (degC)         420224.0     9.442421   8.421135   -23.01     3.36     9.40    15.46    37.28
+Tpot (K)         420224.0   283.484880   8.502206   250.60   277.43   283.46   289.52   311.34
+Tdew (degC)      420224.0     4.953472   6.731171   -25.01     0.23     5.21    10.07    23.11
+rh (%)           420224.0    76.028738  16.460467    12.95    65.24    79.30    89.40   100.00
+VPmax (mbar)     420224.0    13.568642   7.734770     0.95     7.77    11.81    17.59    63.77
+VPact (mbar)     420224.0     9.532333   4.183996     0.79     6.21     8.86    12.35    28.32
+VPdef (mbar)     420224.0     4.036225   4.891287     0.00     0.87     2.18     5.29    46.01
+sh (g/kg)        420224.0     6.021503   2.656043     0.50     3.92     5.59     7.80    18.13
+H2OC (mmol/mol)  420224.0     9.638778   4.235244     0.80     6.28     8.96    12.48    28.82
+rho (g/m**3)     420224.0  1216.097805  39.967936  1059.45  1187.54  1213.83  1242.79  1393.54
+wv (m/s)         420224.0     1.700930  65.472111 -9999.00     0.99     1.76     2.86    28.49
+max. wv (m/s)    420224.0     3.054884  69.043660 -9999.00     1.76     2.96     4.73    23.50
+wd (deg)         420224.0   174.748064  86.685323     0.00   124.90   198.10   234.10   360.00
+
+After fix: min wv = 0.0 | min max. wv = 0.0
+
+=== Hourly data ===
+Hourly rows (timestamps on the hour)    70037.000000
+Expected hours from first to last       70128.000000
+Missing hours                              91.000000
+Missing hours (%)                           0.129763
+
+=== Correlation with T (degC) ===
+                 corr_with_T
+Tpot (K)            0.996823
+rho (g/m**3)       -0.963371
+VPmax (mbar)        0.951090
+Tdew (degC)         0.895986
+VPact (mbar)        0.867999
+H2OC (mmol/mol)     0.867501
+sh (g/kg)           0.867077
+VPdef (mbar)        0.761453
+rh (%)             -0.571708
+max. wv (m/s)       0.123413
+wv (m/s)            0.086814
+p (mbar)           -0.045327
+wd (deg)            0.040067
+
+=== Pairs with |corr| >= 0.95 (redundant information) ===
+  variable_1      variable_2      corr
+   sh (g/kg) H2OC (mmol/mol)  0.999997
+VPact (mbar) H2OC (mmol/mol)  0.999856
+VPact (mbar)       sh (g/kg)  0.999851
+    T (degC)        Tpot (K)  0.996823
+    Tpot (K)    rho (g/m**3) -0.981327
+ Tdew (degC)    VPact (mbar)  0.968323
+ Tdew (degC) H2OC (mmol/mol)  0.968024
+ Tdew (degC)       sh (g/kg)  0.967578
+    T (degC)    rho (g/m**3) -0.963371
+    wv (m/s)   max. wv (m/s)  0.957010
+    T (degC)    VPmax (mbar)  0.951090
+
+=== Temperature by hour of day ===
+                mean       std
+Date Time                     
+0           7.881518  7.311302
+1           7.447416  7.160724
+2           7.084116  7.040236
+3           6.763876  6.942156
+4           6.491326  6.869267
+5           6.338520  6.856512
+6           6.462988  7.041816
+7           6.918732  7.428312
+8           7.747450  7.933502
+9           8.784380  8.398190
+10          9.887128  8.683659
+11         10.896395  8.790624
+12         11.678646  8.838275
+13         12.282264  8.837477
+14         12.638424  8.896474
+15         12.796886  8.944867
+16         12.631456  9.088584
+17         12.231185  9.158605
+18         11.703825  9.118340
+19         10.942889  8.805064
+20         10.185624  8.396373
+21          9.515946  8.048784
+22          8.910346  7.750464
+23          8.374051  7.511855
+
+=== Temperature by month ===
+                mean       std
+Date Time                     
+1          -0.121440  5.420567
+2           0.597736  5.559147
+3           4.514600  5.153084
+4           9.765260  5.612461
+5          13.225559  5.165775
+6          16.406986  4.909306
+7          19.251534  5.074029
+8          18.393641  5.105470
+9          14.452131  4.718419
+10          9.127933  4.911784
+11          5.328236  4.667329
+12          1.846976  5.330085
+
+=== Temperature by year ===
+                mean    min    max  count
+Date Time                                
+2009        8.833717 -22.76  32.81   8758
+2010        7.461968 -17.76  34.92   8760
+2011        9.300785 -14.66  33.05   8760
+2012        9.655386 -20.80  35.48   8784
+2013        9.092957 -13.15  34.92   8759
+2014       10.693150  -9.90  33.68   8745
+2015       10.511943  -6.39  37.28   8760
+2016        9.989781 -13.67  34.34   8710
+
+=== Autocorrelation of T ===
+1     0.992694
+2     0.977078
+3     0.955160
+4     0.929021
+5     0.900717
+6     0.872030
+12    0.764181
+24    0.918396
+48    0.862119
+72    0.826688
+
+=== Change of T over the next h hours (= error of 'tomorrow = today' at each step) ===
+ hours_ahead  mean_abs_change  rmse_of_change  max_abs_change
+           1         0.712346        1.017836            9.68
+           2         1.296162        1.802836           11.99
+           3         1.839933        2.521516           13.64
+           4         2.342088        3.172424           15.85
+           5         2.797430        3.751991           18.02
+
+Done. Tables saved to results/, figures saved to figures/.
+EXIT 0

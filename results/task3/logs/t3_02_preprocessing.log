@@ -1,0 +1,23 @@
+Images listed by the EDA: 11719
+Duplicate training images removed: ['b_car_004864.png']
+
+=== Images per set ===
+set     train  val  test  TOTAL
+subset                         
+CAR-A    1708  301  3784   5793
+CAR-B    2549  450  2926   5925
+TOTAL    4257  751  6710  11718
+train: X (4257, 32, 192) uint8, decoder input / target (4257, 9)
+val: X (751, 32, 192) uint8, decoder input / target (751, 9)
+test: X (6710, 32, 192) uint8, decoder input / target (6710, 9)
+
+Checks passed: every target sequence decodes back to its label; train and validation do not overlap.
+
+Vocabulary: {'<pad>': 0, '<start>': 1, '<end>': 2, '0': 3, '1': 4, '2': 5, '3': 6, '4': 7, '5': 8, '6': 9, '7': 10, '8': 11, '9': 12}
+   label                 decoder_input                decoder_target
+      60   [1, 9, 3, 0, 0, 0, 0, 0, 0]   [9, 3, 2, 0, 0, 0, 0, 0, 0]
+    2250   [1, 5, 5, 8, 3, 0, 0, 0, 0]   [5, 5, 8, 3, 2, 0, 0, 0, 0]
+12345678 [1, 4, 5, 6, 7, 8, 9, 10, 11] [4, 5, 6, 7, 8, 9, 10, 11, 2]
+
+Done. Arrays saved to data/processed/t3_data.npz
+EXIT 0

@@ -1,0 +1,5 @@
+start,hours,action
+2009-10-08 10:00:00,1,linear interpolation
+2013-05-16 09:00:00,1,linear interpolation
+2014-09-24 18:00:00,15,left empty (no window may cross it)
+2016-10-25 11:00:00,74,left empty (no window may cross it)

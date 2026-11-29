@@ -1,0 +1,197 @@
+Train: (4257, 32, 192, 1) (4257, 9) | Validation: (751, 32, 192, 1) (751, 9)
+Model: "cnn_lstm"
+┏━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━┓
+┃ Layer (type)        ┃ Output Shape      ┃    Param # ┃ Connected to      ┃
+┡━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━┩
+│ image (InputLayer)  │ (None, 32, 192,   │          0 │ -                 │
+│                     │ 1)                │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ scale_0_1           │ (None, 32, 192,   │          0 │ image[0][0]       │
+│ (Rescaling)         │ 1)                │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ augmentation        │ (None, 32, 192,   │          0 │ scale_0_1[0][0]   │
+│ (Sequential)        │ 1)                │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ block1_conv         │ (None, 32, 192,   │        288 │ augmentation[0][… │
+│ (Conv2D)            │ 32)               │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ block1_bn           │ (None, 32, 192,   │        128 │ block1_conv[0][0] │
+│ (BatchNormalizatio… │ 32)               │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ block1_relu         │ (None, 32, 192,   │          0 │ block1_bn[0][0]   │
+│ (Activation)        │ 32)               │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ block1_pool         │ (None, 16, 96,    │          0 │ block1_relu[0][0] │
+│ (MaxPooling2D)      │ 32)               │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ block2_conv         │ (None, 16, 96,    │     18,432 │ block1_pool[0][0] │
+│ (Conv2D)            │ 64)               │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ block2_bn           │ (None, 16, 96,    │        256 │ block2_conv[0][0] │
+│ (BatchNormalizatio… │ 64)               │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ block2_relu         │ (None, 16, 96,    │          0 │ block2_bn[0][0]   │
+│ (Activation)        │ 64)               │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ block2_pool         │ (None, 8, 48, 64) │          0 │ block2_relu[0][0] │
+│ (MaxPooling2D)      │                   │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ block3_conv         │ (None, 8, 48,     │     73,728 │ block2_pool[0][0] │
+│ (Conv2D)            │ 128)              │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ block3_bn           │ (None, 8, 48,     │        512 │ block3_conv[0][0] │
+│ (BatchNormalizatio… │ 128)              │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ block3_relu         │ (None, 8, 48,     │          0 │ block3_bn[0][0]   │
+│ (Activation)        │ 128)              │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ block3_pool         │ (None, 4, 48,     │          0 │ block3_relu[0][0] │
+│ (MaxPooling2D)      │ 128)              │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ block4_conv         │ (None, 4, 48,     │    294,912 │ block3_pool[0][0] │
+│ (Conv2D)            │ 256)              │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ block4_bn           │ (None, 4, 48,     │      1,024 │ block4_conv[0][0] │
+│ (BatchNormalizatio… │ 256)              │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ block4_relu         │ (None, 4, 48,     │          0 │ block4_bn[0][0]   │
+│ (Activation)        │ 256)              │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ block4_pool         │ (None, 1, 48,     │          0 │ block4_relu[0][0] │
+│ (MaxPooling2D)      │ 256)              │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ columns (Reshape)   │ (None, 48, 256)   │          0 │ block4_pool[0][0] │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ previous_tokens     │ (None, 9)         │          0 │ -                 │
+│ (InputLayer)        │                   │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ encoder_bilstm      │ [(None, 48, 128), │    164,352 │ columns[0][0]     │
+│ (Bidirectional)     │ (None, 64),       │            │                   │
+│                     │ (None, 64),       │            │                   │
+│                     │ (None, 64),       │            │                   │
+│                     │ (None, 64)]       │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ token_embedding     │ (None, 9, 32)     │        416 │ previous_tokens[… │
+│ (Embedding)         │                   │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ context_h           │ (None, 128)       │          0 │ encoder_bilstm[0… │
+│ (Concatenate)       │                   │            │ encoder_bilstm[0… │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ context_c           │ (None, 128)       │          0 │ encoder_bilstm[0… │
+│ (Concatenate)       │                   │            │ encoder_bilstm[0… │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ decoder_lstm (LSTM) │ (None, 9, 128)    │     82,432 │ token_embedding[… │
+│                     │                   │            │ context_h[0][0],  │
+│                     │                   │            │ context_c[0][0]   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ next_token (Dense)  │ (None, 9, 13)     │      1,677 │ decoder_lstm[0][… │
+└─────────────────────┴───────────────────┴────────────┴───────────────────┘
+ Total params: 638,157 (2.43 MB)
+ Trainable params: 637,197 (2.43 MB)
+ Non-trainable params: 960 (3.75 KB)
+Epoch 1/60
+67/67 - 30s - 450ms/step - accuracy: 0.4234 - loss: 1.2323 - val_accuracy: 0.2521 - val_loss: 1.5222
+Epoch 2/60
+67/67 - 25s - 371ms/step - accuracy: 0.4745 - loss: 1.0951 - val_accuracy: 0.2928 - val_loss: 1.6977
+Epoch 3/60
+67/67 - 41s - 615ms/step - accuracy: 0.5179 - loss: 0.9993 - val_accuracy: 0.2312 - val_loss: 2.0719
+Epoch 4/60
+67/67 - 25s - 377ms/step - accuracy: 0.5554 - loss: 0.9088 - val_accuracy: 0.2562 - val_loss: 2.2693
+Epoch 5/60
+67/67 - 26s - 384ms/step - accuracy: 0.5940 - loss: 0.8256 - val_accuracy: 0.3639 - val_loss: 1.9714
+Epoch 6/60
+67/67 - 25s - 375ms/step - accuracy: 0.6366 - loss: 0.7489 - val_accuracy: 0.5378 - val_loss: 1.0716
+Epoch 7/60
+67/67 - 25s - 381ms/step - accuracy: 0.6774 - loss: 0.6690 - val_accuracy: 0.6384 - val_loss: 0.7896
+Epoch 8/60
+67/67 - 25s - 380ms/step - accuracy: 0.7131 - loss: 0.5959 - val_accuracy: 0.6902 - val_loss: 0.6878
+Epoch 9/60
+67/67 - 26s - 389ms/step - accuracy: 0.7506 - loss: 0.5256 - val_accuracy: 0.7593 - val_loss: 0.5292
+Epoch 10/60
+67/67 - 26s - 381ms/step - accuracy: 0.7792 - loss: 0.4655 - val_accuracy: 0.7470 - val_loss: 0.5390
+Epoch 11/60
+67/67 - 41s - 617ms/step - accuracy: 0.8000 - loss: 0.4250 - val_accuracy: 0.7102 - val_loss: 0.6224
+Epoch 12/60
+67/67 - 41s - 605ms/step - accuracy: 0.8212 - loss: 0.3837 - val_accuracy: 0.7488 - val_loss: 0.5441
+Epoch 13/60
+67/67 - 41s - 614ms/step - accuracy: 0.8474 - loss: 0.3297 - val_accuracy: 0.7744 - val_loss: 0.4981
+Epoch 14/60
+67/67 - 25s - 377ms/step - accuracy: 0.8621 - loss: 0.2953 - val_accuracy: 0.7863 - val_loss: 0.4656
+Epoch 15/60
+67/67 - 25s - 379ms/step - accuracy: 0.8683 - loss: 0.2776 - val_accuracy: 0.8386 - val_loss: 0.3598
+Epoch 16/60
+67/67 - 25s - 378ms/step - accuracy: 0.8829 - loss: 0.2516 - val_accuracy: 0.8367 - val_loss: 0.3552
+Epoch 17/60
+67/67 - 41s - 610ms/step - accuracy: 0.8905 - loss: 0.2357 - val_accuracy: 0.6923 - val_loss: 0.8495
+Epoch 18/60
+67/67 - 42s - 623ms/step - accuracy: 0.9024 - loss: 0.2156 - val_accuracy: 0.8483 - val_loss: 0.3306
+Epoch 19/60
+67/67 - 41s - 611ms/step - accuracy: 0.9096 - loss: 0.1992 - val_accuracy: 0.8739 - val_loss: 0.2917
+Epoch 20/60
+67/67 - 26s - 386ms/step - accuracy: 0.9169 - loss: 0.1846 - val_accuracy: 0.8692 - val_loss: 0.2993
+Epoch 21/60
+67/67 - 41s - 607ms/step - accuracy: 0.9157 - loss: 0.1844 - val_accuracy: 0.8742 - val_loss: 0.2923
+Epoch 22/60
+67/67 - 25s - 379ms/step - accuracy: 0.9244 - loss: 0.1670 - val_accuracy: 0.8658 - val_loss: 0.2958
+Epoch 23/60
+67/67 - 25s - 376ms/step - accuracy: 0.9279 - loss: 0.1589 - val_accuracy: 0.8716 - val_loss: 0.3004
+Epoch 24/60
+67/67 - 41s - 614ms/step - accuracy: 0.9367 - loss: 0.1449 - val_accuracy: 0.8699 - val_loss: 0.3035
+Epoch 25/60
+67/67 - 25s - 379ms/step - accuracy: 0.9376 - loss: 0.1396 - val_accuracy: 0.8778 - val_loss: 0.2662
+Epoch 26/60
+67/67 - 25s - 372ms/step - accuracy: 0.9452 - loss: 0.1260 - val_accuracy: 0.8854 - val_loss: 0.2673
+Epoch 27/60
+67/67 - 25s - 372ms/step - accuracy: 0.9477 - loss: 0.1161 - val_accuracy: 0.8694 - val_loss: 0.2966
+Epoch 28/60
+67/67 - 41s - 610ms/step - accuracy: 0.9498 - loss: 0.1128 - val_accuracy: 0.8977 - val_loss: 0.2361
+Epoch 29/60
+67/67 - 24s - 364ms/step - accuracy: 0.9530 - loss: 0.1087 - val_accuracy: 0.9007 - val_loss: 0.2385
+Epoch 30/60
+67/67 - 25s - 373ms/step - accuracy: 0.9551 - loss: 0.0999 - val_accuracy: 0.8836 - val_loss: 0.2577
+Epoch 31/60
+67/67 - 25s - 366ms/step - accuracy: 0.9578 - loss: 0.0950 - val_accuracy: 0.8968 - val_loss: 0.2492
+Epoch 32/60
+67/67 - 24s - 365ms/step - accuracy: 0.9602 - loss: 0.0904 - val_accuracy: 0.8931 - val_loss: 0.2623
+Epoch 33/60
+67/67 - 41s - 607ms/step - accuracy: 0.9603 - loss: 0.0913 - val_accuracy: 0.9061 - val_loss: 0.2226
+Epoch 34/60
+67/67 - 42s - 620ms/step - accuracy: 0.9618 - loss: 0.0859 - val_accuracy: 0.9015 - val_loss: 0.2411
+Epoch 35/60
+67/67 - 25s - 379ms/step - accuracy: 0.9660 - loss: 0.0809 - val_accuracy: 0.9123 - val_loss: 0.2140
+Epoch 36/60
+67/67 - 25s - 371ms/step - accuracy: 0.9685 - loss: 0.0749 - val_accuracy: 0.9145 - val_loss: 0.2102
+Epoch 37/60
+67/67 - 25s - 373ms/step - accuracy: 0.9698 - loss: 0.0695 - val_accuracy: 0.9117 - val_loss: 0.2053
+Epoch 38/60
+67/67 - 41s - 606ms/step - accuracy: 0.9716 - loss: 0.0674 - val_accuracy: 0.8880 - val_loss: 0.2746
+Epoch 39/60
+67/67 - 25s - 373ms/step - accuracy: 0.9715 - loss: 0.0685 - val_accuracy: 0.9104 - val_loss: 0.2182
+Epoch 40/60
+67/67 - 41s - 609ms/step - accuracy: 0.9747 - loss: 0.0604 - val_accuracy: 0.9013 - val_loss: 0.2352
+Epoch 41/60
+67/67 - 41s - 606ms/step - accuracy: 0.9795 - loss: 0.0533 - val_accuracy: 0.9160 - val_loss: 0.2108
+Epoch 42/60
+67/67 - 41s - 619ms/step - accuracy: 0.9724 - loss: 0.0638 - val_accuracy: 0.9089 - val_loss: 0.2170
+Epoch 43/60
+67/67 - 25s - 368ms/step - accuracy: 0.9783 - loss: 0.0535 - val_accuracy: 0.9045 - val_loss: 0.2355
+Epoch 44/60
+67/67 - 25s - 373ms/step - accuracy: 0.9778 - loss: 0.0531 - val_accuracy: 0.9020 - val_loss: 0.2538
+Epoch 45/60
+67/67 - 41s - 609ms/step - accuracy: 0.9778 - loss: 0.0539 - val_accuracy: 0.8931 - val_loss: 0.2982
+{
+  "model": "t3_cnn_lstm",
+  "parameters": 638157,
+  "epochs_run": 45,
+  "best_epoch": 37,
+  "best_val_loss": 0.2052755504846573,
+  "best_val_token_accuracy": 0.91165691614151,
+  "train_time_min": 23.44067432085673,
+  "batch_size": 64,
+  "learning_rate": 0.001,
+  "units": 128,
+  "embedding": 32,
+  "max_epochs": 60,
+  "patience": 8
+}
+EXIT 0

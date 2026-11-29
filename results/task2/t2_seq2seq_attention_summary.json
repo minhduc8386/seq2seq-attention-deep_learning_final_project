@@ -1,0 +1,14 @@
+{
+  "model": "t2_seq2seq_attention",
+  "parameters": 62145,
+  "epochs_run": 17,
+  "best_epoch": 12,
+  "best_val_loss_scaled_mse": 0.022293729707598686,
+  "best_val_mae_degC": 0.9134243459430321,
+  "train_time_min": 2.1483081420262655,
+  "batch_size": 256,
+  "learning_rate": 0.001,
+  "units": 64,
+  "max_epochs": 30,
+  "patience": 5
+}

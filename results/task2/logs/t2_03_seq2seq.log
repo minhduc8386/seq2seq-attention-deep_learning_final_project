@@ -1,0 +1,78 @@
+X_train: (49061, 24, 16) | y_train: (49061, 5)
+X_val  : (10448, 24, 16) | y_val  : (10448, 5)
+Model: "seq2seq"
+┏━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━┓
+┃ Layer (type)        ┃ Output Shape      ┃    Param # ┃ Connected to      ┃
+┡━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━┩
+│ past_24_hours       │ (None, 24, 16)    │          0 │ -                 │
+│ (InputLayer)        │                   │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ encoder_lstm (LSTM) │ [(None, 24, 64),  │     20,736 │ past_24_hours[0]… │
+│                     │ (None, 64),       │            │                   │
+│                     │ (None, 64)]       │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ repeat_encoder_sta… │ (None, 5, 64)     │          0 │ encoder_lstm[0][… │
+│ (RepeatVector)      │                   │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ decoder_lstm (LSTM) │ (None, 5, 64)     │     33,024 │ repeat_encoder_s… │
+│                     │                   │            │ encoder_lstm[0][… │
+│                     │                   │            │ encoder_lstm[0][… │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ output_per_step     │ (None, 5, 1)      │         65 │ decoder_lstm[0][… │
+│ (TimeDistributed)   │                   │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ forecast_5_hours    │ (None, 5)         │          0 │ output_per_step[… │
+│ (Reshape)           │                   │            │                   │
+└─────────────────────┴───────────────────┴────────────┴───────────────────┘
+ Total params: 53,825 (210.25 KB)
+ Trainable params: 53,825 (210.25 KB)
+ Non-trainable params: 0 (0.00 B)
+Epoch 1/30
+192/192 - 7s - 34ms/step - loss: 0.0715 - mae: 0.1847 - val_loss: 0.0337 - val_mae: 0.1375
+Epoch 2/30
+192/192 - 5s - 26ms/step - loss: 0.0279 - mae: 0.1247 - val_loss: 0.0271 - val_mae: 0.1208
+Epoch 3/30
+192/192 - 4s - 21ms/step - loss: 0.0235 - mae: 0.1127 - val_loss: 0.0247 - val_mae: 0.1137
+Epoch 4/30
+192/192 - 5s - 28ms/step - loss: 0.0217 - mae: 0.1070 - val_loss: 0.0235 - val_mae: 0.1101
+Epoch 5/30
+192/192 - 5s - 27ms/step - loss: 0.0206 - mae: 0.1034 - val_loss: 0.0229 - val_mae: 0.1081
+Epoch 6/30
+192/192 - 4s - 22ms/step - loss: 0.0198 - mae: 0.1009 - val_loss: 0.0224 - val_mae: 0.1066
+Epoch 7/30
+192/192 - 4s - 23ms/step - loss: 0.0193 - mae: 0.0991 - val_loss: 0.0221 - val_mae: 0.1055
+Epoch 8/30
+192/192 - 5s - 25ms/step - loss: 0.0188 - mae: 0.0977 - val_loss: 0.0219 - val_mae: 0.1047
+Epoch 9/30
+192/192 - 5s - 25ms/step - loss: 0.0185 - mae: 0.0965 - val_loss: 0.0217 - val_mae: 0.1042
+Epoch 10/30
+192/192 - 5s - 24ms/step - loss: 0.0181 - mae: 0.0956 - val_loss: 0.0216 - val_mae: 0.1038
+Epoch 11/30
+192/192 - 5s - 24ms/step - loss: 0.0179 - mae: 0.0948 - val_loss: 0.0215 - val_mae: 0.1036
+Epoch 12/30
+192/192 - 5s - 25ms/step - loss: 0.0176 - mae: 0.0941 - val_loss: 0.0215 - val_mae: 0.1036
+Epoch 13/30
+192/192 - 5s - 27ms/step - loss: 0.0173 - mae: 0.0934 - val_loss: 0.0215 - val_mae: 0.1037
+Epoch 14/30
+192/192 - 5s - 27ms/step - loss: 0.0171 - mae: 0.0929 - val_loss: 0.0215 - val_mae: 0.1038
+Epoch 15/30
+192/192 - 4s - 23ms/step - loss: 0.0169 - mae: 0.0923 - val_loss: 0.0216 - val_mae: 0.1039
+Epoch 16/30
+192/192 - 4s - 22ms/step - loss: 0.0166 - mae: 0.0917 - val_loss: 0.0217 - val_mae: 0.1042
+Epoch 17/30
+192/192 - 5s - 26ms/step - loss: 0.0164 - mae: 0.0911 - val_loss: 0.0218 - val_mae: 0.1044
+{
+  "model": "t2_seq2seq",
+  "parameters": 53825,
+  "epochs_run": 17,
+  "best_epoch": 12,
+  "best_val_loss_scaled_mse": 0.021497467532753944,
+  "best_val_mae_degC": 0.8964170565512006,
+  "train_time_min": 1.3790648579597473,
+  "batch_size": 256,
+  "learning_rate": 0.001,
+  "units": 64,
+  "max_epochs": 30,
+  "patience": 5
+}
+EXIT 0

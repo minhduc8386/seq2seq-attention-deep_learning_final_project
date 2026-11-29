@@ -1,0 +1,5 @@
+check,value
+Hourly rows (timestamps on the hour),70037.0
+Expected hours from first to last,70128.0
+Missing hours,91.0
+Missing hours (%),0.12976271959844854

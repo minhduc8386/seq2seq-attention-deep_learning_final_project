@@ -1,0 +1,23 @@
+Loaded /home/claude/proj/models/t2_seq2seq.keras
+Loaded /home/claude/proj/models/t2_seq2seq_attention.keras
+
+Saved 10390 test forecasts to results/t2_test_predictions.csv
+   forecast_made_at  actual_t+1  actual_t+2  actual_t+3  actual_t+4  actual_t+5  seq2seq_t+1  seq2seq_t+2  seq2seq_t+3  seq2seq_t+4  seq2seq_t+5  seq2seq_attention_t+1  seq2seq_attention_t+2  seq2seq_attention_t+3  seq2seq_attention_t+4  seq2seq_attention_t+5
+2015-10-21 16:00:00        9.21        8.84        8.36        7.86        7.23     9.111565     8.642779     8.169631     7.724568     7.328750               8.924777               8.476397               7.993290               7.527369               7.111435
+2015-10-21 17:00:00        8.84        8.36        7.86        7.23        6.59     8.529054     8.062897     7.678094     7.344576     7.056264               8.421697               7.963737               7.530141               7.128024               6.772973
+2015-10-21 18:00:00        8.36        7.86        7.23        6.59        5.89     8.156731     7.789242     7.499114     7.241857     7.006497               8.164112               7.853294               7.553300               7.260816               6.990857
+2015-10-21 19:00:00        7.86        7.23        6.59        5.89        5.46     7.767952     7.457102     7.230273     7.034281     6.848740               7.872179               7.605812               7.357357               7.115268               6.889359
+2015-10-21 20:00:00        7.23        6.59        5.89        5.46        5.14     7.282522     7.011098     6.814842     6.646583     6.482007               7.464361               7.189726               6.952757               6.733875               6.534418
+
+=== Test metrics recomputed from the saved models (all 5 steps) ===
+               model       R2      NSE      MAE     RMSE
+          t2_seq2seq 0.977257 0.976977 0.855177 1.186259
+t2_seq2seq_attention 0.976748 0.976325 0.870028 1.202944
+
+=== Forecast of T (degC) for the 5 hours after the last observation (01.01.2017 00:00, T = -4.82 degC) ===
+               hour   seq2seq  seq2seq_attention
+2017-01-01 01:00:00 -5.356188          -5.600533
+2017-01-01 02:00:00 -5.691416          -6.021109
+2017-01-01 03:00:00 -6.096137          -6.209832
+2017-01-01 04:00:00 -6.368036          -6.299118
+2017-01-01 05:00:00 -6.593331          -6.397160

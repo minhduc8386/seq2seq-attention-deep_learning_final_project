@@ -1,0 +1,12 @@
+variable_1,variable_2,corr
+sh (g/kg),H2OC (mmol/mol),0.9999972980341442
+VPact (mbar),H2OC (mmol/mol),0.9998559293018097
+VPact (mbar),sh (g/kg),0.9998513590251122
+T (degC),Tpot (K),0.9968228578422317
+Tpot (K),rho (g/m**3),-0.9813268921165003
+Tdew (degC),VPact (mbar),0.9683230541605506
+Tdew (degC),H2OC (mmol/mol),0.9680236347296733
+Tdew (degC),sh (g/kg),0.9675781724549266
+T (degC),rho (g/m**3),-0.9633712384433633
+wv (m/s),max. wv (m/s),0.9570098683296467
+T (degC),VPmax (mbar),0.951089778319448

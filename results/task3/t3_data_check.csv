@@ -1,0 +1,6 @@
+subset,split,labelled_samples,image_not_found,unreadable,label_not_only_digits,duplicate_images
+CAR-A,test,3784,0,0,0,1
+CAR-A,train,2009,0,0,0,0
+CAR-B,test,2926,0,0,0,1
+CAR-B,train,3000,0,0,0,1
+ALL,ALL,11719,0,0,0,3

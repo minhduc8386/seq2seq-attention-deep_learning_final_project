@@ -1,0 +1,23 @@
+feature,source,used
+T (degC),original variable,True
+p (mbar),original variable,True
+Tdew (degC),original variable,True
+rh (%),original variable,True
+VPmax (mbar),original variable,True
+VPdef (mbar),original variable,True
+sh (g/kg),original variable,True
+rho (g/m**3),original variable,True
+Wx,from wv / max. wv and wd,True
+Wy,from wv / max. wv and wd,True
+max Wx,from wv / max. wv and wd,True
+max Wy,from wv / max. wv and wd,True
+Day sin,from the timestamp,True
+Day cos,from the timestamp,True
+Year sin,from the timestamp,True
+Year cos,from the timestamp,True
+Tpot (K),dropped: corr 0.996823 with T (degC),False
+H2OC (mmol/mol),dropped: corr 0.999997 with sh (g/kg),False
+VPact (mbar),dropped: corr 0.999851 with sh (g/kg),False
+wv (m/s),replaced by the wind vector,False
+max. wv (m/s),replaced by the wind vector,False
+wd (deg),replaced by the wind vector,False

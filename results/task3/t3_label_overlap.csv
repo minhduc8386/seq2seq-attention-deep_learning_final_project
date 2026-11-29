@@ -1,0 +1,3 @@
+subset,distinct_train_labels,distinct_test_labels,test_images_with_label_seen_in_train,test_images,share_%
+CAR-A,1606,2866,863,3784,22.806553911205075
+CAR-B,1610,1594,1567,2926,53.55434039644566

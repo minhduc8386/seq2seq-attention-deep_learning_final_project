@@ -1,0 +1,42 @@
+Test images: (6710, 32, 192, 1)
+
+=== Test results (sequence accuracy = whole amount read correctly; MAE, RMSE on the amount) ===
+               model subset  images  sequence_accuracy  empty_predictions  wrong_length       R2      NSE           MAE         RMSE  log10_R2  log10_NSE  log10_MAE  log10_RMSE  parameters  train_time_min
+            CNN-LSTM    ALL    6710           0.630104                  0           621 0.393690 0.391252  92081.713711 9.017356e+05  0.892593   0.891329   0.099533    0.303506    638157.0       23.440674
+            CNN-LSTM  CAR-A    3784           0.610465                  0           399 0.416485 0.408333  72468.067125 1.028727e+06  0.873880   0.867370   0.111744    0.321108    638157.0       23.440674
+            CNN-LSTM  CAR-B    2926           0.655502                  0           222 0.344324 0.325682 117446.730349 7.043358e+05  0.787845   0.778552   0.083740    0.279101    638157.0       23.440674
+CNN-LSTM + Attention    ALL    6710           0.856483                  0           400 0.479404 0.471208  67688.267362 8.404325e+05  0.927920   0.926648   0.066205    0.249353    672717.0       19.251034
+CNN-LSTM + Attention  CAR-A    3784           0.848044                  0           219 0.450197 0.437392  62940.116543 1.003147e+06  0.924751   0.923879   0.065686    0.243268    672717.0       19.251034
+CNN-LSTM + Attention  CAR-B    2926           0.867396                  0           181 0.571825 0.567227  73828.733083 5.642576e+05  0.822950   0.812221   0.066876    0.257009    672717.0       19.251034
+
+=== Sequence accuracy by number of digits ===
+ digits  images  CNN-LSTM  CNN-LSTM + Attention
+      2      36  0.805556              0.638889
+      3     392  0.803571              0.880102
+      4    1494  0.686078              0.888889
+      5    2716  0.670471              0.875184
+      6    1815  0.543251              0.844077
+      7     244  0.213115              0.573770
+      8      13  0.000000              0.153846
+
+Best model (sequence accuracy): CNN-LSTM + Attention
+
+Most frequent errors of the best model:
+true     predicted
+500000   50000        7
+3000000  300000       6
+200000   20000        5
+100000   10000        4
+1500000  150000       3
+400000   40000        3
+30665    30065        2
+420241   42024        2
+6980875  698087       2
+2860524  286052       2
+10000    1000         2
+8000     2000         2
+1800000  180000       2
+150000   15000        2
+8000000  800000       2
+
+Done. Tables saved to results/, figures saved to figures/.

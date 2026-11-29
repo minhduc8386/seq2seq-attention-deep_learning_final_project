@@ -1,0 +1,23 @@
+{'seed': 42, 'model': 'Seq2Seq LSTM', 'epochs_run': 17, 'best_epoch': 12, 'train_time_min': 1.4238775928815206, 'R2': 0.9772568429160494, 'NSE': 0.976977283271828, 'MAE': 0.8551767311585495, 'RMSE': 1.1862590536604667}
+{'seed': 42, 'model': 'Seq2Seq LSTM + Attention', 'epochs_run': 17, 'best_epoch': 12, 'train_time_min': 2.272472794850667, 'R2': 0.9767483808884302, 'NSE': 0.9763251076164319, 'MAE': 0.8700275211087507, 'RMSE': 1.2029435886490039}
+{'seed': 43, 'model': 'Seq2Seq LSTM', 'epochs_run': 20, 'best_epoch': 15, 'train_time_min': 1.560217515627543, 'R2': 0.9777970990477312, 'NSE': 0.9775300522868712, 'MAE': 0.8439102071519388, 'RMSE': 1.1719316572587095}
+{'seed': 43, 'model': 'Seq2Seq LSTM + Attention', 'epochs_run': 19, 'best_epoch': 14, 'train_time_min': 2.3552705804506937, 'R2': 0.9768745638947692, 'NSE': 0.9765618704834562, 'MAE': 0.8639619873683099, 'RMSE': 1.1969134022358205}
+{'seed': 44, 'model': 'Seq2Seq LSTM', 'epochs_run': 15, 'best_epoch': 10, 'train_time_min': 1.1695969978968301, 'R2': 0.9771970089644796, 'NSE': 0.9771193554280091, 'MAE': 0.8555646874712234, 'RMSE': 1.1825932136682533}
+{'seed': 44, 'model': 'Seq2Seq LSTM + Attention', 'epochs_run': 17, 'best_epoch': 12, 'train_time_min': 2.2091103235880536, 'R2': 0.9776281586304657, 'NSE': 0.9775277362201809, 'MAE': 0.841865329020983, 'RMSE': 1.1719920535259882}
+
+=== Test metrics over all 5 steps, 3 seeds per model ===
+ seed                    model  epochs_run  best_epoch  train_time_min       R2      NSE      MAE     RMSE
+   42             Seq2Seq LSTM          17          12        1.423878 0.977257 0.976977 0.855177 1.186259
+   42 Seq2Seq LSTM + Attention          17          12        2.272473 0.976748 0.976325 0.870028 1.202944
+   43             Seq2Seq LSTM          20          15        1.560218 0.977797 0.977530 0.843910 1.171932
+   43 Seq2Seq LSTM + Attention          19          14        2.355271 0.976875 0.976562 0.863962 1.196913
+   44             Seq2Seq LSTM          15          10        1.169597 0.977197 0.977119 0.855565 1.182593
+   44 Seq2Seq LSTM + Attention          17          12        2.209110 0.977628 0.977528 0.841865 1.171992
+
+=== Mean / SD / min / max over the 3 seeds ===
+                                R2                                     NSE                                     MAE                                    RMSE                              
+                              mean       std       min       max      mean       std       min       max      mean       std       min       max      mean       std       min       max
+model                                                                                                                                                                                   
+Seq2Seq LSTM              0.977417  0.000331  0.977197  0.977797  0.977209  0.000287  0.976977  0.977530  0.851551  0.006620  0.843910  0.855565  1.180261  0.007443  1.171932  1.186259
+Seq2Seq LSTM + Attention  0.977084  0.000476  0.976748  0.977628  0.976805  0.000637  0.976325  0.977528  0.858618  0.014822  0.841865  0.870028  1.190616  0.016409  1.171992  1.202944
+EXIT 0

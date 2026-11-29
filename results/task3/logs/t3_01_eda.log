@@ -1,0 +1,126 @@
+Label files found:
+   ORAND-CAR-2014/CAR-A/a_test_gt.txt
+   ORAND-CAR-2014/CAR-A/a_train_gt.txt
+   ORAND-CAR-2014/CAR-B/b_test_gt.txt
+   ORAND-CAR-2014/CAR-B/b_train_gt.txt
+
+Labelled samples: 11719
+subset split             file label
+ CAR-A  test a_car_007000.png  1500
+ CAR-A  test a_car_007001.png  5743
+ CAR-A  test a_car_007002.png  1056
+ CAR-A  test a_car_007003.png  1000
+ CAR-A  test a_car_007004.png  1000
+
+=== Data integrity check ===
+              labelled_samples  image_not_found  unreadable  label_not_only_digits  duplicate_images
+subset split                                                                                        
+CAR-A  test               3784                0           0                      0                 1
+       train              2009                0           0                      0                 0
+CAR-B  test               2926                0           0                      0                 1
+       train              3000                0           0                      0                 1
+ALL    ALL               11719                0           0                      0                 3
+Image files without a label: 0
+subset  test_images_identical_to_a_train_image
+ CAR-A                                       0
+ CAR-B                                       0
+Duplicate image files (same content):
+subset split             file  label                              md5
+ CAR-B train b_car_004863.png 403590 414be1685c7fcfbf5f6dffef4b37a7b8
+ CAR-B train b_car_004864.png 403590 414be1685c7fcfbf5f6dffef4b37a7b8
+ CAR-B  test b_car_011517.png  40000 750ac0b090f15436520e52c6378c3276
+ CAR-B  test b_car_011518.png  40000 750ac0b090f15436520e52c6378c3276
+ CAR-A  test a_car_008620.png 145507 d3c525bfcbe7a6276100c4678b6e0fc9
+ CAR-A  test a_car_008628.png 145507 d3c525bfcbe7a6276100c4678b6e0fc9
+Labels with characters other than 0-9: []
+
+=== Usable images per subset and split ===
+split   test  train  TOTAL
+subset                    
+CAR-A   3784   2009   5793
+CAR-B   2926   3000   5926
+TOTAL   6710   5009  11719
+
+=== Image size (pixels) ===
+subset                    CAR-A        CAR-B
+width        count  5793.000000  5926.000000
+             mean    159.562921   186.026156
+             std      44.237695    39.798049
+             min      40.000000    77.000000
+             25%     129.000000   158.000000
+             50%     157.000000   182.000000
+             75%     187.000000   210.000000
+             max     363.000000   362.000000
+height       count  5793.000000  5926.000000
+             mean     53.834973    55.991056
+             std       8.859713     9.140447
+             min      30.000000    28.000000
+             25%      48.000000    50.000000
+             50%      53.000000    56.000000
+             75%      59.000000    62.000000
+             max     108.000000    93.000000
+aspect_ratio count  5793.000000  5926.000000
+             mean      3.009519     3.382379
+             std       0.869265     0.803983
+             min       0.916667     1.333333
+             25%       2.418182     2.818182
+             50%       2.920635     3.274510
+             75%       3.509434     3.826923
+             max       7.222222     7.880952
+Colour modes: {'RGB': 11715, 'RGBA': 4}
+
+=== Number of digits per label ===
+subset CAR-A       CAR-B      
+split   test train  test train
+length                        
+2         36    22     0     0
+3        387   204     5     0
+4       1425   704    69    63
+5       1475   903  1241  1200
+6        363   145  1452  1599
+7         87    29   157   137
+8         11     2     2     1
+Shortest label: 2 | longest label: 8 | mean length: 5.0682652103421795
+
+=== Frequency of each digit ===
+   CAR-A  CAR-B  TOTAL    share_%
+0   5745  14603  20348  34.258776
+1   3438   3051   6489  10.925162
+2   2666   2657   5323   8.962034
+3   2339   2151   4490   7.559559
+4   2266   2006   4272   7.192525
+5   2422   2633   5055   8.510817
+6   2000   1606   3606   6.071218
+7   1804   1493   3297   5.550972
+8   1848   1571   3419   5.756377
+9   1731   1365   3096   5.212560
+
+=== Amount written on the cheque (label read as a number) ===
+subset         CAR-A         CAR-B
+count   5.793000e+03  5.926000e+03
+mean    1.511704e+05  3.004554e+05
+std     1.551911e+06  7.767422e+05
+min     1.500000e+01  1.000000e+02
+25%     3.010000e+03  4.716200e+04
+50%     1.026700e+04  1.180670e+05
+75%     3.251600e+04  2.754575e+05
+max     6.749129e+07  1.000000e+07
+
+=== Test labels already seen in train ===
+subset  distinct_train_labels  distinct_test_labels  test_images_with_label_seen_in_train  test_images   share_%
+ CAR-A                   1606                  2866                                   863         3784 22.806554
+ CAR-B                   1610                  1594                                  1567         2926 53.554340
+
+Aspect ratio percentiles: {0.5: 3.12, 0.9: 4.296496496496498, 0.95: 4.737070938215103, 0.99: 5.682727272727272, 1.0: 7.880952380952381}
+
+=== Input size candidates (images wider than the target are squeezed to fit) ===
+ height  width  width_over_height  images_that_fit  images_that_fit_%  chosen
+     32    128           4.000000             9913          84.589129   False
+     32    160           5.000000            11344          96.800068   False
+     32    192           6.000000            11655          99.453878    True
+     48    256           5.333333            11498          98.114174   False
+     64    256           4.000000             9913          84.589129   False
+     64    384           6.000000            11655          99.453878   False
+
+Done. Tables saved to results/, figures saved to figures/.
+EXIT 0

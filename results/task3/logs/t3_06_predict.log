@@ -1,0 +1,19 @@
+Loaded /home/claude/proj/models/t3_cnn_lstm.keras
+Loaded /home/claude/proj/models/t3_cnn_lstm_attention.keras
+
+Saved 6710 test predictions to results/t3_test_predictions.csv
+            file subset true cnn_lstm cnn_lstm_attention
+a_car_007000.png  CAR-A 1500     1500               1500
+a_car_007001.png  CAR-A 5743     5743               5743
+a_car_007002.png  CAR-A 1056     1056               1056
+a_car_007003.png  CAR-A 1000     1000               1000
+a_car_007004.png  CAR-A 1000     1000               1000
+a_car_007005.png  CAR-A 2800     2800               2800
+a_car_007006.png  CAR-A 1480     1490               1480
+a_car_007007.png  CAR-A 3600     3600               3600
+a_car_007008.png  CAR-A  300      300                300
+a_car_007009.png  CAR-A 3000     3000               3000
+
+Sequence accuracy recomputed from the saved models:
+  cnn_lstm: 0.630104
+  cnn_lstm_attention: 0.856483

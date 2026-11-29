@@ -1,0 +1,15 @@
+{
+  "model": "t3_cnn_lstm",
+  "parameters": 638157,
+  "epochs_run": 45,
+  "best_epoch": 37,
+  "best_val_loss": 0.2052755504846573,
+  "best_val_token_accuracy": 0.91165691614151,
+  "train_time_min": 23.44067432085673,
+  "batch_size": 64,
+  "learning_rate": 0.001,
+  "units": 128,
+  "embedding": 32,
+  "max_epochs": 60,
+  "patience": 8
+}

@@ -1,0 +1,14 @@
+check,value
+Rows,420551
+Variables (excluding Date Time),14
+First timestamp,2009-01-01 00:10:00
+Last timestamp,2017-01-01 00:00:00
+Most common time step,0 days 00:10:00
+Missing values,0
+Duplicate rows,327
+Duplicate timestamps,327
+Timestamps out of order,2
+Gaps longer than 10 minutes,5
+Longest gap,3 days 02:20:00
+wv (m/s) = -9999,18
+max. wv (m/s) = -9999,20

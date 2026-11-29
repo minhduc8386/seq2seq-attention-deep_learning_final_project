@@ -1,0 +1,7 @@
+subset,split,file,label,md5
+CAR-B,train,b_car_004863.png,403590,414be1685c7fcfbf5f6dffef4b37a7b8
+CAR-B,train,b_car_004864.png,403590,414be1685c7fcfbf5f6dffef4b37a7b8
+CAR-B,test,b_car_011517.png,40000,750ac0b090f15436520e52c6378c3276
+CAR-B,test,b_car_011518.png,40000,750ac0b090f15436520e52c6378c3276
+CAR-A,test,a_car_008620.png,145507,d3c525bfcbe7a6276100c4678b6e0fc9
+CAR-A,test,a_car_008628.png,145507,d3c525bfcbe7a6276100c4678b6e0fc9
